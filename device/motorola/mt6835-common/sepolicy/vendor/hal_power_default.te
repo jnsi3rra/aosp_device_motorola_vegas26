@@ -12,8 +12,7 @@ allow hal_power_default sysfs_cm_mgr:dir r_dir_perms;
 allow hal_power_default sysfs_cm_mgr:file rw_file_perms;
 
 # Sensors
-allow hal_power_default sysfs_sensor:dir r_dir_perms;
-allow hal_power_default sysfs_sensor:{ file lnk_file } rw_file_perms;
+rw_dir_file(hal_power_default, sysfs_sensor)
 
 # Double-tap-to-wake node under the touchscreen class
 allow hal_power_default vendor_sysfs_touchpanel:dir search;

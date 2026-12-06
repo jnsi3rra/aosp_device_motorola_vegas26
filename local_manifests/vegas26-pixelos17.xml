@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Local manifest for PixelOS 17 (`seventeen`) custom_vegas26 (moto g power 2026). Put it in
+     .repo/local_manifests/ of a PixelOS seventeen checkout. The device trees come from this repository
+     (scripts/apply-pixelos.sh). -->
+<manifest>
+  <remote name="github" fetch="https://github.com/" />
+
+  <!-- Prebuilt stock GKI kernel, DTB and DTBO (jimmielin). -->
+  <project path="device/motorola/vegas26-kernels" name="jimmielin/android_device_motorola_vegas26-kernels" remote="github" revision="1a00983ba41085556cc7f3e5ef92d5c5bfcb0318" upstream="lineage-23.2" dest-branch="lineage-23.2" />
+
+  <!-- Proprietary vendor trees (jimmielin). Our A17 delta: jnsi3rra/proprietary_vendor_motorola_vegas26-extra
+       via scripts/apply-pixelos.sh. Remove these two to extract the blobs from your own stock dump instead. -->
+  <project path="vendor/motorola/vegas26" name="jimmielin/android_vendor_motorola_vegas26" remote="github" revision="38dedabfb7f991c1d2b4e98323fa1be8fd9c1158" upstream="lineage-23.2" dest-branch="lineage-23.2" />
+  <project path="vendor/motorola/mt6835-common-vegas26" name="jimmielin/android_vendor_motorola_mt6835-common-vegas26" remote="github" revision="28e63bc935d10f7709e64f92bf66dfe4d195ea0a" upstream="lineage-23.2" dest-branch="lineage-23.2" />
+
+  <!-- MediaTek and Motorola HAL repos (LineageOS lineage-24.0). -->
+  <project path="hardware/mediatek" name="LineageOS/android_hardware_mediatek" remote="github" revision="b14a6f03ac27b30e84dd6057a4d510b39db963c2" upstream="lineage-24.0" dest-branch="lineage-24.0" />
+  <project path="hardware/motorola" name="LineageOS/android_hardware_motorola" remote="github" revision="86aca664e34bbfef351b3bf6d8e9c7270fa51b7d" upstream="lineage-24.0" dest-branch="lineage-24.0" />
+  <project path="device/mediatek/sepolicy_vndr" name="LineageOS/android_device_mediatek_sepolicy_vndr" remote="github" revision="ca3eeb6c23340826e24c7444bbc2a606f0216b4e" upstream="lineage-24.0" dest-branch="lineage-24.0" />
+</manifest>

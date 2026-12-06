@@ -1,9 +1,7 @@
 allow vendor_init nfc_device:chr_file r_file_perms;
 allow vendor_init proc:file write;
-allow vendor_init sysfs_ged:dir r_dir_perms;
-allow vendor_init sysfs_ged:{ file lnk_file } rw_file_perms;
-allow vendor_init sysfs_power_supply:dir r_dir_perms;
-allow vendor_init sysfs_power_supply:{ file lnk_file } rw_file_perms;
+rw_dir_file(vendor_init, sysfs_ged)
+rw_dir_file(vendor_init, sysfs_power_supply)
 
 # Mot props
 set_prop(vendor_init, system_mot_prop)

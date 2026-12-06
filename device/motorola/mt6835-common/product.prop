@@ -12,3 +12,7 @@ vendor.camera.aux.packagelist=org.lineageos.aperture,com.motorola.camera3
 # Skia tracing
 debug.hwui.skia_tracing_enabled=false
 debug.hwui.skia_use_perfetto_track_events=false
+
+# Mali-G57 MC2: SystemUI shade blur drops ~35% of SystemUI frames (gfxinfo, 48 ms median).
+# Off by default; window blurs for apps stay available.
+persist.sysui.disableBlur=true

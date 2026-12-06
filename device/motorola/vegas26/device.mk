@@ -5,9 +5,6 @@
 
 DEVICE_PATH := device/motorola/vegas26
 
-# Kernel (stock GKI, prebuilt)
-PRODUCT_COPY_FILES += device/motorola/vegas26-kernels/5.15/Image.gz:kernel
-
 # Fingerprint
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/idc/uinput-fpc.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/uinput-fpc.idc \
@@ -52,4 +49,12 @@ PRODUCT_COMPRESSED_APEX := false
 $(call inherit-product, device/motorola/mt6835-common/mt6835.mk)
 
 # Inherit the proprietary files
+# Codec2 HAL seccomp policy extended for Android 17 bionic (must precede the vendor blobs)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/seccomp/android.hardware.media.c2@1.2-mediatek-seccomp-policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/android.hardware.media.c2@1.2-mediatek-seccomp-policy
+
 $(call inherit-product, vendor/motorola/vegas26/vegas26-vendor.mk)
+
+# Chop chop -> flashlight (vendor com.motorola.sensor.chopchop wake-up sensor)
+PRODUCT_PACKAGES += \
+    VegasActions

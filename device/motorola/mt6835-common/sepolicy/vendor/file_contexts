@@ -34,6 +34,7 @@
 # Neural Networks
 
 # Touch HAL
+/vendor/bin/hw/vendor\.lineage\.touch-service\.motorola    u:object_r:hal_lineage_touch_default_exec:s0
 
 # Vendor init scripts
 /vendor/bin/hardware_revisions\.sh                                                     u:object_r:vendor_moto_init_shell_exec:s0

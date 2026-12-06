@@ -1,0 +1,27 @@
+From ea1ca3cb67e40dff7131297c115e82249fbf57f6 Mon Sep 17 00:00:00 2001
+From: jnsi3rra <365731553+jnsi3rra@users.noreply.github.com>
+Date: Tue, 24 Nov 2026 10:29:37 +0000
+Subject: [PATCH] release: cp2a: Keep lockscreen blur off (too slow on Mali-G57
+ MC2)
+
+Change-Id: I781999df93001e49b9fb3d87a3a2364fe940e65f
+---
+ .../enable_lockscreen_blur_flag_values.textproto            | 6 ------
+ 1 file changed, 6 deletions(-)
+ delete mode 100644 release/aconfig/cp2a/com.android.systemui/enable_lockscreen_blur_flag_values.textproto
+
+diff --git a/release/aconfig/cp2a/com.android.systemui/enable_lockscreen_blur_flag_values.textproto b/release/aconfig/cp2a/com.android.systemui/enable_lockscreen_blur_flag_values.textproto
+deleted file mode 100644
+index 5aa1fce..0000000
+--- a/release/aconfig/cp2a/com.android.systemui/enable_lockscreen_blur_flag_values.textproto
++++ /dev/null
+@@ -1,6 +0,0 @@
+-flag_value {
+-  package: "com.android.systemui"
+-  name: "enable_lockscreen_blur"
+-  state: ENABLED
+-  permission: READ_ONLY
+-}
+-- 
+2.43.0
+
